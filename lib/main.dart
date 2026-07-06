@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-// ===============================================================
-// КОНСТАНТЫ ПРОЕКТА
-// ===============================================================
+
 const double cardRadius = 16;
 const double imageHeight = 120;
 const double paddingSize = 12;
@@ -25,7 +23,7 @@ class _MyAppState extends State<MyApp> {
   String selectedCategory = "Все";
   int cartCount = 0;
 
-  // Список товаров с уникальными пастельными градиентами и полем "isFavorite"
+
   final List<Map<String, dynamic>> products = [
     // --- ОБУВЬ ---
     {
@@ -409,9 +407,6 @@ class _MyAppState extends State<MyApp> {
   }
 }
 
-// ===============================================================
-// КОМПОНЕНТ ПЕРЕЛИВАЮЩЕЙСЯ ВЕРХНЕЙ ПАНЕЛИ
-// ===============================================================
 class AnimatedGradientAppBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
   final int cartCount;
@@ -490,9 +485,6 @@ class _AnimatedGradientAppBarState extends State<AnimatedGradientAppBar>
   }
 }
 
-// ===============================================================
-// АНИМИРОВАННАЯ КНОПКА «В ИЗБРАННОЕ» (PULSE EFFECT)
-// ===============================================================
 class FavoriteButton extends StatefulWidget {
   final bool isFavorite;
   final VoidCallback onPressed;
@@ -519,7 +511,6 @@ class _FavoriteButtonState extends State<FavoriteButton> with SingleTickerProvid
       vsync: this,
     );
 
-    // Анимация упругого «прыжка» кнопки (нажатие увеличивает её, затем возвращает)
     _scaleAnimation = TweenSequence<double>([
       TweenSequenceItem(tween: Tween<double>(begin: 1.0, end: 1.25), weight: 50),
       TweenSequenceItem(tween: Tween<double>(begin: 1.25, end: 1.0), weight: 50),
@@ -533,7 +524,7 @@ class _FavoriteButtonState extends State<FavoriteButton> with SingleTickerProvid
   }
 
   void _handleTap() {
-    _controller.forward(from: 0.0); // Запуск анимации с начала
+    _controller.forward(from: 0.0);
     widget.onPressed();
   }
 
@@ -544,7 +535,6 @@ class _FavoriteButtonState extends State<FavoriteButton> with SingleTickerProvid
       child: OutlinedButton.icon(
         onPressed: _handleTap,
         style: OutlinedButton.styleFrom(
-          // Плавное изменение цвета рамки и текста в зависимости от статуса
           side: BorderSide(
             color: widget.isFavorite ? Colors.pinkAccent : Colors.black26,
             width: widget.isFavorite ? 1.5 : 1.0,
@@ -570,9 +560,6 @@ class _FavoriteButtonState extends State<FavoriteButton> with SingleTickerProvid
   }
 }
 
-// ===============================================================
-// ВИДЖЕТ КАРТОЧКИ ТОВАРА
-// ===============================================================
 class ProductCard extends StatelessWidget {
   final String image;
   final String title;
@@ -582,10 +569,10 @@ class ProductCard extends StatelessWidget {
   final String category; 
   final int rating;      
   final bool isInCart;
-  final bool isFavorite; // Добавили поле
+  final bool isFavorite;
   final LinearGradient gradient; 
   final VoidCallback onCartPressed;
-  final VoidCallback onFavoritePressed; // Добавили колбэк
+  final VoidCallback onFavoritePressed; 
 
   const ProductCard({
     Key? key,
@@ -737,7 +724,6 @@ class ProductCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6), 
-          // Используем наш новый анимированный виджет кнопки
           SizedBox(
             width: double.infinity, 
             child: FavoriteButton(
